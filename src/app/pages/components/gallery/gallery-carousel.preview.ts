@@ -7,6 +7,7 @@ import { images } from './images';
 @Component({
   selector: 'elb-gallery-carousel-preview',
   imports: [ElbGalleryImports, NgOptimizedImage, HlmCarouselImports],
+  host: { class: 'w-full' },
   template: `
     <elb-gallery>
       <hlm-carousel [options]="{ loop: true }">

@@ -6,6 +6,7 @@ import { images } from './images';
 @Component({
   selector: 'elb-gallery-preview',
   imports: [ElbGalleryImports, NgOptimizedImage],
+  host: { class: 'w-full' },
   template: `
     <elb-gallery class="grid grid-cols-3 gap-4">
       @for (image of images; track $index) {
