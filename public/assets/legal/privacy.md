@@ -139,9 +139,9 @@ We are using the mapping service provided by OpenStreetMap (OSM).
 
 We use OpenStreetMap via the following provider:
 
-MapTiler AG  
-Zugerstrasse 22  
-6314 Unterägeri  
+MapTiler AG\
+Zugerstrasse 22\
+6314 Unterägeri\
 Switzerland
 
 We use OpenStreetMap with the objective of ensuring the attractive presentation of our online offers and to make it easy for visitors to find the locations we specify on our website. This establishes legitimate grounds as defined in Art. 6(1)(f) GDPR. If appropriate consent has been obtained, the processing is carried out exclusively on the basis of Art. 6(1)(a) GDPR and § 25 (1) TDDDG, insofar the consent includes the storage of cookies or the access to information in the user’s end device (e.g., device fingerprinting) within the meaning of the TDDDG. This consent can be revoked at any time.
