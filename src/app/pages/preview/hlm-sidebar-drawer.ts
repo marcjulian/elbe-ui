@@ -7,7 +7,7 @@ import {
   SidebarVariant,
 } from '@spartan-ng/helm/sidebar';
 import { classes, hlm } from '@spartan-ng/helm/utils';
-import type { ClassValue } from 'clsx';
+import type { ClassValue } from 'cn';
 
 @Component({
   selector: 'hlm-sidebar-drawer',

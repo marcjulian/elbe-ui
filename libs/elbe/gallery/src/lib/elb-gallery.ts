@@ -9,7 +9,7 @@ import {
   output,
 } from '@angular/core';
 import { hlm } from '@spartan-ng/helm/utils';
-import type { ClassValue } from 'clsx';
+import type { ClassValue } from 'cn';
 import { ElementProvider } from 'photoswipe';
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import { type GalleryOptions, injectElbGalleryConfig } from './elb-gallery.token';

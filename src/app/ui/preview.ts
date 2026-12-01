@@ -1,6 +1,6 @@
 import { computed, Directive, input } from '@angular/core';
 import { hlm } from '@spartan-ng/helm/utils';
-import { ClassValue } from 'clsx';
+import { ClassValue } from 'cn';
 
 @Directive({
   selector: '[elbPreview],elb-preview',
