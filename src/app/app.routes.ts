@@ -48,6 +48,14 @@ export const routes: Routes = [
           ),
         title: 'Sidebar Drawer Preview',
       },
+      {
+        path: 'sidebar-nested',
+        loadComponent: () =>
+          import('./pages/preview/sidebar-nested-preview.page').then(
+            (m) => m.SidebarNestedPreviewPage,
+          ),
+        title: 'Sidebar Nested Preview',
+      },
     ],
     data: { ...meta({ robots: 'noindex, follow' }) },
   },
