@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
@@ -13,11 +13,11 @@ import {
   HlmSidebarService,
   provideHlmSidebarConfig,
 } from '@spartan-ng/helm/sidebar';
-import { SidebarNestedRail } from './sidebar-nested-rail';
+import { SidebarRail } from './sidebar-rail';
 
 @Component({
   selector: 'elb-sidebar-nested-preview-page',
-  imports: [HlmSidebarImports, NgIcon, RouterLink, SidebarNestedRail],
+  imports: [HlmSidebarImports, NgIcon, RouterLink, SidebarRail],
   providers: [
     // Own service instance + cookie name so the preview does not affect the docs layout.
     HlmSidebarService,
@@ -38,11 +38,9 @@ import { SidebarNestedRail } from './sidebar-nested-rail';
     >
       <hlm-sidebar variant="inset" collapsible="icon">
         <div class="flex h-full w-full">
-          <aside class="flex h-full w-14 shrink-0" aria-label="Shortcuts">
-            <elb-sidebar-nested-rail />
-          </aside>
+          <aside elbSidebarRail></aside>
 
-          <div class="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div class="flex min-h-0 min-w-0 flex-1 flex-col md:ps-2">
             <hlm-sidebar-header>
               <ul hlmSidebarMenu>
                 <li hlmSidebarMenuItem>
@@ -93,7 +91,6 @@ import { SidebarNestedRail } from './sidebar-nested-rail';
       </main>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarNestedPreviewPage {
   items: { title: string; url: string; icon: string; isActive?: boolean }[] = [

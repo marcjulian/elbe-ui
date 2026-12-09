@@ -4,18 +4,16 @@ import { meta } from '@elbe/ui/seo/config';
 export const blocksRoutes: Routes = [
   {
     path: '',
-    loadComponent: () => import('../../layouts/docs.layout').then((m) => m.DocsLayout),
+    loadComponent: () => import('../../layouts/base.layout').then((m) => m.BaseLayout),
     children: [
-      { path: '', redirectTo: 'sidebar-nested', pathMatch: 'full' },
       {
-        path: 'sidebar-nested',
-        loadComponent: () =>
-          import('./sidebar-nested/sidebar-nested.page').then((m) => m.SidebarNestedBlockPage),
-        title: 'Sidebar Nested',
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () => import('./blocks.page').then((m) => m.BlocksPage),
+        title: 'Blocks',
         data: {
           ...meta({
-            description:
-              'A nested sidebar layout with a non-collapsible icon rail for the app logo and user avatar.',
+            description: 'Layout blocks composed from elbe/ui and spartan/ui components.',
           }),
         },
       },

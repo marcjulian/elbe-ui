@@ -5,12 +5,12 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideKayak, lucideMoon, lucideSun } from '@ng-icons/lucide';
 import { simpleGithub } from '@ng-icons/simple-icons';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmSidebarService } from '@spartan-ng/helm/sidebar';
 import { config } from '../config';
+import { SiteMenu } from './site-menu';
 
 @Component({
   selector: 'elb-header',
-  imports: [RouterLink, NgIcon, HlmButtonImports],
+  imports: [RouterLink, NgIcon, HlmButtonImports, SiteMenu],
   providers: [provideIcons({ simpleGithub, lucideSun, lucideMoon, lucideKayak })],
   host: { class: 'sticky top-0 z-10' },
   template: `
@@ -18,6 +18,7 @@ import { config } from '../config';
       <div
         class="mx-auto flex h-(--header-height) w-full max-w-(--breakpoint-xl) items-center gap-2 px-4"
       >
+        <elb-site-menu />
         <ng-content />
 
         <a routerLink="/" hlmBtn variant="ghost" size="sm" class="font-semibold">
@@ -25,11 +26,12 @@ import { config } from '../config';
           <span>elbe/<span class="text-primary">ui</span></span>
         </a>
 
-        <nav class="hidden sm:flex sm:gap-1">
+        <nav class="hidden lg:flex lg:gap-1">
           <a hlmBtn variant="ghost" size="sm" routerLink="/components">Components</a>
           <a hlmBtn variant="ghost" size="sm" routerLink="/blocks">Blocks</a>
           <a hlmBtn variant="ghost" size="sm" routerLink="/maps">Maps</a>
           <a hlmBtn variant="ghost" size="sm" routerLink="/labs">Labs</a>
+          <a hlmBtn variant="ghost" size="sm" routerLink="/tools">Tools</a>
         </nav>
 
         <div class="ml-auto flex gap-1">
@@ -54,6 +56,5 @@ import { config } from '../config';
   `,
 })
 export class Header {
-  protected readonly _sidebarService = inject(HlmSidebarService);
   protected _themeService = inject(ElbTheme);
 }
