@@ -20,7 +20,8 @@ import { injectMapStyle } from '../../../map-style';
   ],
   providers: [provideIcons({ lucideArrowUpFromDot, lucidePlane })],
   host: {
-    class: 'flex aspect-square md:aspect-video size-full rounded-xl overflow-hidden relative',
+    class:
+      'flex aspect-square md:aspect-video size-full rounded-xl overflow-hidden relative @container',
   },
   template: `
     <mgl-map
@@ -31,11 +32,17 @@ import { injectMapStyle } from '../../../map-style';
       [minZoom]="2"
       [maxZoom]="14"
     >
-      <mgl-control position="top-left">
-        <div class="flex items-center gap-2">
-          <elb-address-autocomplete class="block w-80" (valueChange)="zoomToAddress($event)" />
+      <mgl-control position="top-left" class="w-[calc(100cqw-4rem)] max-w-80">
+        <div class="flex w-full flex-col gap-2 sm:flex-row sm:items-center">
+          <elb-address-autocomplete
+            class="block w-full min-w-0 sm:flex-1"
+            (valueChange)="zoomToAddress($event)"
+          />
 
-          <hlm-toggle-group [(value)]="zoomType" class="bg-background">
+          <hlm-toggle-group
+            [(value)]="zoomType"
+            class="bg-background shrink-0 self-start sm:self-auto"
+          >
             <button hlmToggleGroupItem value="jump" aria-label="Jump to location">
               <ng-icon name="lucideArrowUpFromDot" />
             </button>
