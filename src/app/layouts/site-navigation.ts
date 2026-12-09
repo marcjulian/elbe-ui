@@ -82,6 +82,19 @@ export const siteNavigation: SiteNavigationGroup[] = [
     ],
   },
   {
+    title: 'Blocks',
+    basePath: '/blocks',
+    items: [
+      {
+        path: 'sidebar-nested',
+        name: 'Sidebar Nested',
+        icon: 'lucidePanelLeft',
+        description: 'Nested sidebar with a non-collapsible icon rail.',
+        new: true,
+      },
+    ],
+  },
+  {
     title: 'Maps',
     basePath: '/maps',
     items: [

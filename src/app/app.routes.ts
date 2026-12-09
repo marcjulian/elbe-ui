@@ -12,6 +12,10 @@ export const routes: Routes = [
       import('./pages/components/components.routes').then((m) => m.componentsRoutes),
   },
   {
+    path: 'blocks',
+    loadChildren: () => import('./pages/blocks/blocks.routes').then((m) => m.blocksRoutes),
+  },
+  {
     path: 'maps',
     loadChildren: () => import('./pages/maps/maps.routes').then((m) => m.mapsRoutes),
   },

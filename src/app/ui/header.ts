@@ -27,6 +27,7 @@ import { config } from '../config';
 
         <nav class="hidden sm:flex sm:gap-1">
           <a hlmBtn variant="ghost" size="sm" routerLink="/components">Components</a>
+          <a hlmBtn variant="ghost" size="sm" routerLink="/blocks">Blocks</a>
           <a hlmBtn variant="ghost" size="sm" routerLink="/maps">Maps</a>
           <a hlmBtn variant="ghost" size="sm" routerLink="/labs">Labs</a>
         </nav>
