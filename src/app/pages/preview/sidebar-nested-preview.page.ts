@@ -14,10 +14,11 @@ import {
   provideHlmSidebarConfig,
 } from '@spartan-ng/helm/sidebar';
 import { SidebarRail } from './sidebar-rail';
+import { SidebarRailContent } from './sidebar-rail-content';
 
 @Component({
   selector: 'elb-sidebar-nested-preview-page',
-  imports: [HlmSidebarImports, NgIcon, RouterLink, SidebarRail],
+  imports: [HlmSidebarImports, NgIcon, RouterLink, SidebarRail, SidebarRailContent],
   providers: [
     // Own service instance + cookie name so the preview does not affect the docs layout.
     HlmSidebarService,
@@ -38,7 +39,9 @@ import { SidebarRail } from './sidebar-rail';
     >
       <hlm-sidebar variant="inset" collapsible="icon">
         <div class="flex h-full w-full">
-          <aside elbSidebarRail></aside>
+          <aside elbSidebarRail>
+            <elb-sidebar-rail-content />
+          </aside>
 
           <div class="flex min-h-0 min-w-0 flex-1 flex-col md:ps-2">
             <hlm-sidebar-header>
