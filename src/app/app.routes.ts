@@ -12,6 +12,10 @@ export const routes: Routes = [
       import('./pages/components/components.routes').then((m) => m.componentsRoutes),
   },
   {
+    path: 'blocks',
+    loadChildren: () => import('./pages/blocks/blocks.routes').then((m) => m.blocksRoutes),
+  },
+  {
     path: 'maps',
     loadChildren: () => import('./pages/maps/maps.routes').then((m) => m.mapsRoutes),
   },
@@ -47,6 +51,14 @@ export const routes: Routes = [
             (m) => m.SidebarDrawerPreviewPage,
           ),
         title: 'Sidebar Drawer Preview',
+      },
+      {
+        path: 'sidebar-nested',
+        loadComponent: () =>
+          import('./pages/preview/sidebar-nested-preview.page').then(
+            (m) => m.SidebarNestedPreviewPage,
+          ),
+        title: 'Sidebar Nested Preview',
       },
     ],
     data: { ...meta({ robots: 'noindex, follow' }) },
