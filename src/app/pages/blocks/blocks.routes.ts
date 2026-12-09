@@ -13,7 +13,9 @@ export const blocksRoutes: Routes = [
         title: 'Blocks',
         data: {
           ...meta({
-            description: 'Layout blocks composed from elbe/ui and spartan/ui components.',
+            description:
+              'Ready-to-use building blocks composed from elbe/ui and spartan/ui components.',
+            ogImage: '/assets/og/blocks.webp',
           }),
         },
       },

@@ -22,7 +22,8 @@ type Block = {
     <div class="text-center">
       <h1 class="text-4xl font-bold">Blocks</h1>
       <p class="text-muted-foreground mx-auto mt-3 max-w-md text-xl text-balance">
-        Layout blocks composed from elbe/ui and spartan/ui components.
+        Ready-to-use building blocks for Angular apps. Browse, preview, and copy them into your
+        project.
       </p>
     </div>
 

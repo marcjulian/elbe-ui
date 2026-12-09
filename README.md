@@ -24,7 +24,7 @@ Angular map components built on [MapLibre](https://maplibre.org/), forked from [
 
 ## Blocks
 
-elbe/ui works great with spartan/ui components. Here are some example combinations:
+Ready-to-use building blocks composed from elbe/ui and spartan/ui components:
 
 - [Sidebar Nested](https://elbe-ui.dev/blocks#sidebar-nested) - nested sidebar with a non-collapsible icon rail
 - [Sidebar Drawer](https://elbe-ui.dev/blocks#sidebar-drawer) - sidebar that becomes a drawer on mobile
