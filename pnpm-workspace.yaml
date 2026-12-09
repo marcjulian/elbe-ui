@@ -1,10 +1,5 @@
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
-  - '@spartan-ng/brain@1.11.1'
-  - '@spartan-ng/cli@1.11.1'
-  - '@ng-icons/core@36.2.0'
-  - '@ng-icons/lucide@36.2.0'
-  - '@ng-icons/simple-icons@36.2.0'
 
 allowBuilds:
   '@parcel/watcher': false
