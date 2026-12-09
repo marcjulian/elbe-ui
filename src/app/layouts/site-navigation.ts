@@ -2,12 +2,12 @@ export type SiteNavigationItem = {
   name: string;
   /**
    * Path relative to the group's `basePath`, e.g. `gallery` -> `/components/gallery`.
-   * Use an empty string to target the group root, e.g. `/labs`.
+   * Use an empty string to target the group root, e.g. `/maps`.
    */
   path: string;
   /**
-   * Optional fragment, e.g. `charts` resolves to `/labs#charts`.
-   * Kept separate from `path` because `routerLink="/labs#charts"` is treated
+   * Optional fragment, e.g. `examples` resolves to `/components/drawer#examples`.
+   * Kept separate from `path` because `routerLink="/components/drawer#examples"` is treated
    * as a literal path segment rather than a fragment.
    */
   fragment?: string;
@@ -23,10 +23,28 @@ export type SiteNavigationGroup = {
   items: SiteNavigationItem[];
 };
 
+export type PageNavigationItem = {
+  name: string;
+  path: string;
+  new?: boolean;
+};
+
+/**
+ * Top-level pages shared by the desktop header and the mobile site menu.
+ * The header skips the home entry because the logo already links home.
+ */
+export const pageNavigation: PageNavigationItem[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Components', path: '/components' },
+  { name: 'Blocks', path: '/blocks', new: true },
+  { name: 'Maps', path: '/maps' },
+  { name: 'Tools', path: '/tools' },
+];
+
 /**
  * Resolve an item to a router link array/string.
  * Group-root items (empty `path`) must use the base path alone, otherwise
- * `[basePath, '']` produces a trailing slash (`/labs/`) that does not match
+ * `[basePath, '']` produces a trailing slash (`/maps/`) that does not match
  * the route on client-side navigation.
  */
 export function navigationLink(
@@ -118,19 +136,6 @@ export const siteNavigation: SiteNavigationGroup[] = [
         name: 'Image',
         icon: 'lucideImage',
         description: 'Register images for icons, symbols and patterns.',
-      },
-    ],
-  },
-  {
-    title: 'Labs',
-    basePath: '/labs',
-    items: [
-      {
-        path: '',
-        fragment: 'charts',
-        name: 'Charts',
-        icon: 'lucideFlaskConical',
-        description: 'Experimental components and features.',
       },
     ],
   },

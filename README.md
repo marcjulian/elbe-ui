@@ -37,9 +37,3 @@ Utilities that power elbe/ui:
 
 - [SEO](https://elbe-ui.dev/tools/seo) - route-driven title templating, meta tags, Open Graph/Twitter cards, and canonical URLs built on Angular's `TitleStrategy`.
 - [Theme](https://elbe-ui.dev/tools/theme) - light and dark themes with system preference detection, a persisted choice, and a configurable dark class.
-
-## Labs
-
-Experimental Angular components:
-
-- [Charts](https://elbe-ui.dev/labs#charts) - built on [TanStack Charts](https://tanstack.com/charts/latest/docs/framework/angular/adapter)

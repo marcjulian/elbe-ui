@@ -20,24 +20,6 @@ export const routes: Routes = [
     loadChildren: () => import('./pages/maps/maps.routes').then((m) => m.mapsRoutes),
   },
   {
-    path: 'labs',
-    loadComponent: () => import('./layouts/docs.layout').then((m) => m.DocsLayout),
-    children: [
-      {
-        path: '',
-        loadComponent: () => import('./pages/labs/labs.page').then((m) => m.LabsPage),
-        title: 'Labs',
-        data: {
-          ...meta({
-            description:
-              'A collection of experimental components and blocks that are still in development.',
-            ogImage: '/assets/og/labs.webp',
-          }),
-        },
-      },
-    ],
-  },
-  {
     path: 'tools',
     loadChildren: () => import('./pages/tools/tools.routes').then((m) => m.toolsRoutes),
   },

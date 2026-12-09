@@ -6,6 +6,7 @@ import { lucideKayak, lucideMoon, lucideSun } from '@ng-icons/lucide';
 import { simpleGithub } from '@ng-icons/simple-icons';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { config } from '../config';
+import { pageNavigation } from '../layouts/site-navigation';
 import { SiteMenu } from './site-menu';
 
 @Component({
@@ -27,11 +28,9 @@ import { SiteMenu } from './site-menu';
         </a>
 
         <nav class="hidden lg:flex lg:gap-1">
-          <a hlmBtn variant="ghost" size="sm" routerLink="/components">Components</a>
-          <a hlmBtn variant="ghost" size="sm" routerLink="/blocks">Blocks</a>
-          <a hlmBtn variant="ghost" size="sm" routerLink="/maps">Maps</a>
-          <a hlmBtn variant="ghost" size="sm" routerLink="/labs">Labs</a>
-          <a hlmBtn variant="ghost" size="sm" routerLink="/tools">Tools</a>
+          @for (page of pages; track page.path) {
+            <a hlmBtn variant="ghost" size="sm" [routerLink]="page.path">{{ page.name }}</a>
+          }
         </nav>
 
         <div class="ml-auto flex gap-1">
@@ -56,5 +55,7 @@ import { SiteMenu } from './site-menu';
   `,
 })
 export class Header {
+  protected readonly pages = pageNavigation.filter((page) => page.path !== '/');
+
   protected _themeService = inject(ElbTheme);
 }

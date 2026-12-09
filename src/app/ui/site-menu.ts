@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import { Component, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideKayak, lucideMenu } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmSheet, HlmSheetImports } from '@spartan-ng/helm/sheet';
-import { navigationLink, siteNavigation } from '../layouts/site-navigation';
+import { navigationLink, pageNavigation, siteNavigation } from '../layouts/site-navigation';
 
 /**
  * Mobile site navigation. Rendered by the shared header, so it is available on
@@ -96,13 +96,7 @@ import { navigationLink, siteNavigation } from '../layouts/site-navigation';
   `,
 })
 export class SiteMenu {
-  protected readonly pages: { name: string; path: string; new?: boolean }[] = [
-    { name: 'Home', path: '/' },
-    { name: 'Components', path: '/components' },
-    { name: 'Blocks', path: '/blocks', new: true },
-    { name: 'Map', path: '/maps' },
-    { name: 'Labs', path: '/labs' },
-  ];
+  protected readonly pages = pageNavigation;
   protected readonly groups = siteNavigation;
   protected readonly _link = navigationLink;
 
