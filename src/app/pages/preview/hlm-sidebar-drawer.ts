@@ -27,14 +27,18 @@ import type { ClassValue } from 'cn';
     @if (collapsible() === 'none') {
       <ng-container *ngTemplateOutlet="contentContainer"></ng-container>
     } @else if (_sidebarService.isMobile()) {
-      <elb-drawer
-        [state]="_sidebarService.openMobile() ? 'open' : 'closed'"
-        (stateChanged)="_sidebarService.setOpenMobile($event === 'open')"
+      <ng-container
+        elbDrawer
+        side="bottom"
+        [open]="_sidebarService.openMobile()"
+        (openChange)="_sidebarService.setOpenMobile($event)"
       >
-        <div class="flex h-full w-full flex-col">
-          <ng-container *ngTemplateOutlet="contentContainer" />
-        </div>
-      </elb-drawer>
+        <elb-drawer-content contentClass="bg-sidebar text-sidebar-foreground">
+          <div class="flex h-full w-full flex-col">
+            <ng-container *ngTemplateOutlet="contentContainer" />
+          </div>
+        </elb-drawer-content>
+      </ng-container>
     } @else {
       <!-- Sidebar gap on desktop -->
       <div data-slot="sidebar-gap" [class]="_sidebarGapComputedClass()"></div>

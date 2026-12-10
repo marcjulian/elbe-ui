@@ -1,40 +1,73 @@
-import { NgOptimizedImage } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ElbDrawerImports } from '@elbe/ui/drawer';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideMinus, lucidePlus } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { images } from '../gallery/images';
 
 @Component({
   selector: 'elb-drawer-preview',
-  imports: [ElbDrawerImports, HlmButtonImports, NgOptimizedImage],
+  imports: [ElbDrawerImports, HlmButtonImports, NgIcon],
+  providers: [provideIcons({ lucideMinus, lucidePlus })],
   template: `
-    <button hlmBtn (click)="drawer.open()">Open Drawer</button>
+    <ng-container elbDrawer>
+      <button elbDrawerTrigger hlmBtn variant="outline">Open Drawer</button>
 
-    <elb-drawer #drawer="elbDrawer">
-      <div class="mx-auto w-full max-w-sm">
+      <elb-drawer-content>
         <elb-drawer-header>
-          <h2 elbDrawerTitle>Favorite Spot</h2>
-          <p elbDrawerDescription>Save spot for later</p>
+          <h2 elbDrawerTitle>Move goal</h2>
+          <p elbDrawerDescription>Set your daily activity goal.</p>
         </elb-drawer-header>
 
-        <div class="p-4 pb-0">
-          <img
-            class="aspect-video rounded-md object-contain"
-            [ngSrc]="image.previewUrl"
-            [alt]="image.alt"
-            [width]="image.previewWidth"
-            [height]="image.previewHeight"
-          />
+        <div class="px-4 py-4">
+          <div class="flex items-center justify-between gap-4">
+            <button
+              hlmBtn
+              variant="outline"
+              size="icon"
+              aria-label="Decrease"
+              [disabled]="calories() <= goal.min"
+              (click)="decrease()"
+            >
+              <ng-icon name="lucideMinus" />
+            </button>
+
+            <div class="flex flex-col items-center gap-1">
+              <span class="text-4xl font-semibold tabular-nums" aria-live="polite">
+                {{ calories() }}
+              </span>
+              <span class="text-muted-foreground text-xs">Calories/day</span>
+            </div>
+
+            <button
+              hlmBtn
+              variant="outline"
+              size="icon"
+              aria-label="Increase"
+              [disabled]="calories() >= goal.max"
+              (click)="increase()"
+            >
+              <ng-icon name="lucidePlus" />
+            </button>
+          </div>
         </div>
 
         <elb-drawer-footer>
-          <button hlmBtn>Save</button>
-          <button hlmBtn variant="outline">Cancel</button>
+          <button elbDrawerClose hlmBtn value="submit">Submit</button>
+          <button elbDrawerClose hlmBtn variant="outline">Cancel</button>
         </elb-drawer-footer>
-      </div>
-    </elb-drawer>
+      </elb-drawer-content>
+    </ng-container>
   `,
 })
 export class DrawerPreview {
-  image = images[0];
+  protected readonly goal = { initial: 350, min: 200, max: 400, step: 10 };
+  protected readonly calories = signal(this.goal.initial);
+
+  protected decrease(): void {
+    this.calories.update((value) => Math.max(this.goal.min, value - this.goal.step));
+  }
+
+  protected increase(): void {
+    this.calories.update((value) => Math.min(this.goal.max, value + this.goal.step));
+  }
 }
