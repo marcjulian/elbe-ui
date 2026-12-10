@@ -69,12 +69,13 @@ export class ElbDrawerContent {
     hlm(
       'group/drawer relative flex max-h-[var(--drawer-content-max-height,none)] min-h-0 flex-col text-sm outline-none',
       'bg-popover text-popover-foreground',
-      'overflow-hidden overscroll-contain select-text',
+      // The sheet must not clip: its `after` has to paint outside of it (see below).
+      'overscroll-contain select-text',
       'transition-opacity duration-300 ease-[cubic-bezier(0.45,1.005,0,1.005)]',
       'data-[dragging]:select-none',
-      'data-[nested-open]:overflow-hidden data-[nested-open]:brightness-95',
-      // Covers the gap a drag past the edge would open.
-      'after:absolute after:bg-inherit after:content-[""]',
+      'data-[nested-open]:brightness-95',
+      // Covers the gap a drag past the edge would open. `overflow` on the sheet would clip it.
+      'after:pointer-events-none after:absolute after:bg-inherit after:content-[""]',
       'data-[side=bottom]:w-full data-[side=bottom]:rounded-t-xl data-[side=bottom]:border-t data-[side=bottom]:[--drawer-content-max-height:calc(100dvh-6rem)]',
       'data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24',
       'data-[side=top]:w-full data-[side=top]:rounded-b-xl data-[side=top]:border-b data-[side=top]:[--drawer-content-max-height:calc(100dvh-6rem)]',
@@ -88,6 +89,10 @@ export class ElbDrawerContent {
   );
 
   protected readonly _computedContentClass = computed(() =>
-    hlm('flex min-h-0 flex-1 flex-col gap-4', this.contentClass()),
+    hlm(
+      // Clips the projected parts, now that the sheet can't, and follows its corners.
+      'flex min-h-0 flex-1 flex-col gap-4 overflow-hidden rounded-[inherit]',
+      this.contentClass(),
+    ),
   );
 }
