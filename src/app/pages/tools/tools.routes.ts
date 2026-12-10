@@ -37,6 +37,18 @@ export const toolsRoutes: Routes = [
           }),
         },
       },
+      {
+        path: 'media-query',
+        loadComponent: () => import('./media-query/media-query.page').then((m) => m.MediaQueryPage),
+        title: 'Media Query',
+        data: {
+          ...meta({
+            description:
+              'Track a CSS media query as a signal. SSR-safe, updates on resize, and cleans up automatically.',
+            ogImage: '/assets/og/media-query.webp',
+          }),
+        },
+      },
     ],
   },
 ];

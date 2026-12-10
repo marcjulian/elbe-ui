@@ -155,6 +155,12 @@ export const siteNavigation: SiteNavigationGroup[] = [
         icon: 'lucideSunMoon',
         description: 'Light and dark themes with system preference detection.',
       },
+      {
+        path: 'media-query',
+        name: 'Media Query',
+        icon: 'lucideMonitorSmartphone',
+        description: 'Track a CSS media query as a signal.',
+      },
     ],
   },
 ];

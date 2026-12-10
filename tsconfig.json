@@ -24,6 +24,7 @@
       "@elbe/ui/highlight/config": ["./libs/elbe/highlight/src/lib/elb-highlight.token.ts"],
       "@elbe/ui/map": ["./libs/elbe/map/src/index.ts"],
       "@elbe/ui/markdown": ["./libs/elbe/markdown/src/index.ts"],
+      "@elbe/ui/media": ["./libs/elbe/media/src/index.ts"],
       "@elbe/ui/seo": ["./libs/elbe/seo/src/index.ts"],
       "@elbe/ui/seo/config": ["./libs/elbe/seo/src/lib/elb-seo.token.ts"],
       "@elbe/ui/theme": ["./libs/elbe/theme/src/index.ts"],

@@ -9,6 +9,7 @@ import { BlockPreview } from '../../../ui/block-preview';
 import { H2, H3 } from '../../../ui/heading';
 import { Preview } from '../../../ui/preview';
 import { DrawerNestedPreview } from './drawer-nested.preview';
+import { DrawerResponsivePreview } from './drawer-responsive.preview';
 import { DrawerScrollablePreview } from './drawer-scrollable.preview';
 import { DrawerSidesPreview } from './drawer-sides.preview';
 import { DrawerSnapPointsPreview } from './drawer-snap-points.preview';
@@ -27,6 +28,7 @@ import { DrawerPreview } from './drawer.preview';
     DrawerSnapPointsPreview,
     DrawerScrollablePreview,
     DrawerNestedPreview,
+    DrawerResponsivePreview,
     BlockPreview,
     RouterLink,
   ],
@@ -171,6 +173,30 @@ import { DrawerPreview } from './drawer.preview';
 
     <div elbPreview>
       <elb-drawer-nested-preview />
+    </div>
+
+    <div class="flex items-baseline justify-between gap-6">
+      <elb-h3 id="responsive"> Responsive </elb-h3>
+      <a
+        hlmBtn
+        variant="outline"
+        size="sm"
+        href="${config.github}/tree/main/src/app/pages/components/drawer/drawer-responsive.preview.ts"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open in
+        <ng-icon name="simpleGithub" />
+      </a>
+    </div>
+    <p class="typeset mt-2">
+      Use <code>injectMediaQuery</code> from <code>&#64;elbe/ui/media</code> to render a dialog on
+      desktop and a drawer on mobile. Switching at the breakpoint replaces the component tree, so
+      the open state and local fields reset.
+    </p>
+
+    <div elbPreview>
+      <elb-drawer-responsive-preview />
     </div>
 
     <div class="flex items-baseline justify-between gap-6">
