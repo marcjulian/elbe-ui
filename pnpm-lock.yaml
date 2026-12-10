@@ -234,11 +234,11 @@ importers:
         specifier: 1.2.1
         version: 1.2.1(react@19.2.1)
       '@ui-sdk/angular':
-        specifier: 0.1.0-beta.24
-        version: 0.1.0-beta.24(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@ui-sdk/core@0.1.0-beta.24)
+        specifier: 0.1.0-beta.25
+        version: 0.1.0-beta.25(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@ui-sdk/core@0.1.0-beta.25)
       '@ui-sdk/core':
-        specifier: 0.1.0-beta.24
-        version: 0.1.0-beta.24
+        specifier: 0.1.0-beta.25
+        version: 0.1.0-beta.25
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -3078,14 +3078,14 @@ packages:
     resolution: {integrity: sha512-LlKaciDe3GmZFphXIc79THF/YYBugZ7FS1pO581E/edlVVNbZKDy93evqmrfQ9/Y4uN0vVhX4iuchq26mK/iiA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@ui-sdk/angular@0.1.0-beta.24':
-    resolution: {integrity: sha512-EhaVZ/SvZxH2FS3cWd1ZlVVNPRiXnTCBwZrQ/GdIwtSv6VAJ5m60lGyhPe7D4FNNO5qhHljfQG+wFwk524XPDw==}
+  '@ui-sdk/angular@0.1.0-beta.25':
+    resolution: {integrity: sha512-MilyoeCjNg6wM3WTGvlDRwNJ0UvYNcysV6l8HP6yEVuIJPT0Uf08nAQ3vY0K1k7ITifgA1UIOobf/is8cMo1Jw==}
     peerDependencies:
       '@angular/core': ^21.0.0 || ^22.0.0
-      '@ui-sdk/core': ^0.1.0-beta.24
+      '@ui-sdk/core': ^0.1.0-beta.25
 
-  '@ui-sdk/core@0.1.0-beta.24':
-    resolution: {integrity: sha512-TuWtM1As1YzkciHUqEgdNho7KbhPYa23LDHAHZTc+Yo+epnKhEYP9EHJxHJaBc0DNqzkAueF+cnNnWSebCIKTQ==}
+  '@ui-sdk/core@0.1.0-beta.25':
+    resolution: {integrity: sha512-hKF2mFYdD+nzW8j6M38wXeLPWz/EP1D3DsoXN0XEjnRxTXNgTJvoAiL+MOl7xoqMPqMGQAeKx2shNeRB0xh7yg==}
 
   '@vitejs/plugin-basic-ssl@2.3.0':
     resolution: {integrity: sha512-bdyo8rB3NnQbikdMpHaML9Z1OZPBu6fFOBo+OtxsBlvMJtysWskmBcnbIDhUqgC8tcxNv/a+BcV5U+2nQMm1OQ==}
@@ -3979,6 +3979,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -10159,12 +10160,12 @@ snapshots:
       '@typescript-eslint/types': 8.49.0
       eslint-visitor-keys: 4.2.1
 
-  '@ui-sdk/angular@0.1.0-beta.24(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@ui-sdk/core@0.1.0-beta.24)':
+  '@ui-sdk/angular@0.1.0-beta.25(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@ui-sdk/core@0.1.0-beta.25)':
     dependencies:
       '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)
-      '@ui-sdk/core': 0.1.0-beta.24
+      '@ui-sdk/core': 0.1.0-beta.25
 
-  '@ui-sdk/core@0.1.0-beta.24': {}
+  '@ui-sdk/core@0.1.0-beta.25': {}
 
   '@vitejs/plugin-basic-ssl@2.3.0(vite@8.3.8(@types/node@22.19.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.2)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.44.1)(tsx@4.23.15)(yaml@2.8.2))':
     dependencies:
