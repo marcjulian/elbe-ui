@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { hlm } from '@spartan-ng/helm/utils';
-import { DrawerBackdrop, DrawerContent } from '@ui-sdk/angular/drawer';
+import { DrawerBackdrop, DrawerContent, type DrawerContentProps } from '@ui-sdk/angular/drawer';
 import type { ClassValue } from 'cn';
 import { ElbDrawer } from './elb-drawer';
 import { ElbDrawerBackdrop } from './elb-drawer-backdrop';
@@ -8,7 +8,8 @@ import { ElbDrawerHandle } from './elb-drawer-handle';
 
 /**
  * The drawer's content. It owns the ui-sdk backdrop and content parts, the
- * default swipe handle, and projects the parts into the sheet.
+ * default swipe handle, and projects the parts into the sheet. The content's
+ * `initialFocus` and `finalFocus` are exposed as inputs.
  *
  * ```html
  * <elb-drawer-content>
@@ -27,7 +28,7 @@ import { ElbDrawerHandle } from './elb-drawer-handle';
       <div elbDrawerBackdrop *uiDrawerBackdrop></div>
     }
 
-    <div *uiDrawerContent [class]="_computedContentClass()">
+    <div *uiDrawerContent="_contentProps()" [class]="_computedContentClass()">
       @if (_drawer.showSwipeHandle()) {
         <button elbDrawerHandle aria-label="Resize"></button>
       }
@@ -43,6 +44,17 @@ export class ElbDrawerContent {
 
   /** Extra classes for the sheet surface. */
   public readonly contentClass = input<ClassValue>('');
+
+  /** Where focus goes when the drawer opens. */
+  public readonly initialFocus = input<DrawerContentProps['initialFocus']>(undefined);
+
+  /** Where focus goes when the drawer closes while focus is inside it. */
+  public readonly finalFocus = input<DrawerContentProps['finalFocus']>(undefined);
+
+  protected readonly _contentProps = computed<DrawerContentProps>(() => ({
+    initialFocus: this.initialFocus(),
+    finalFocus: this.finalFocus(),
+  }));
 
   protected readonly _computedContentClass = computed(() =>
     hlm(
