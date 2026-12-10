@@ -5,7 +5,7 @@
 ## Components
 
 - Address Autocomplete - built on [spartan/ui Autocomplete](https://spartan.ng/components/autocomplete) and [MapTiler](https://www.maptiler.com/)
-- Drawer - built on [Cupertino Panes](https://panejs.com/)
+- Drawer - built on [ui-sdk](https://ui-sdk.dev/docs/angular/components/drawer)
 - File Upload - built on [Angular Primitives](https://angularprimitives.com/)
 - Gallery - built on [photoswipe](https://photoswipe.com/)
 - Map Control - built on [ngx-maplibre-gl](https://github.com/maplibre/ngx-maplibre-gl)
@@ -37,3 +37,4 @@ Utilities that power elbe/ui:
 
 - [SEO](https://elbe-ui.dev/tools/seo) - route-driven title templating, meta tags, Open Graph/Twitter cards, and canonical URLs built on Angular's `TitleStrategy`.
 - [Theme](https://elbe-ui.dev/tools/theme) - light and dark themes with system preference detection, a persisted choice, and a configurable dark class.
+- [Media Query](https://elbe-ui.dev/tools/media-query) - track a CSS media query as a signal, SSR-safe and cleaned up automatically.

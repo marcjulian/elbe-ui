@@ -45,7 +45,7 @@ export const componentsRoutes: Routes = [
         title: 'Drawer',
         data: {
           ...meta({
-            description: 'Drawer component built with Cupertino Panes library.',
+            description: 'Drawer component built with ui-sdk.',
             ogImage: '/assets/og/drawer.webp',
           }),
         },

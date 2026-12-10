@@ -27,14 +27,18 @@ import type { ClassValue } from 'cn';
     @if (collapsible() === 'none') {
       <ng-container *ngTemplateOutlet="contentContainer"></ng-container>
     } @else if (_sidebarService.isMobile()) {
-      <elb-drawer
-        [state]="_sidebarService.openMobile() ? 'open' : 'closed'"
-        (stateChanged)="_sidebarService.setOpenMobile($event === 'open')"
+      <ng-container
+        elbDrawer
+        [side]="_drawerSide()"
+        [open]="_sidebarService.openMobile()"
+        (openChange)="_sidebarService.setOpenMobile($event)"
       >
-        <div class="flex h-full w-full flex-col">
-          <ng-container *ngTemplateOutlet="contentContainer" />
-        </div>
-      </elb-drawer>
+        <elb-drawer-content sheetClass="bg-sidebar text-sidebar-foreground">
+          <div class="flex h-full w-full flex-col">
+            <ng-container *ngTemplateOutlet="contentContainer" />
+          </div>
+        </elb-drawer-content>
+      </ng-container>
     } @else {
       <!-- Sidebar gap on desktop -->
       <div data-slot="sidebar-gap" [class]="_sidebarGapComputedClass()"></div>
@@ -75,6 +79,12 @@ export class HlmSidebarDrawer {
   );
 
   public readonly sidebarContainerClass = input<ClassValue>('');
+
+  /** Desktop uses the configured edge, mobile always opens from the bottom. */
+  protected readonly _drawerSide = computed<'left' | 'right' | 'bottom'>(() =>
+    this._sidebarService.isMobile() ? 'bottom' : this.side(),
+  );
+
   protected readonly _sidebarContainerComputedClass = computed(() =>
     hlm(
       'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex',

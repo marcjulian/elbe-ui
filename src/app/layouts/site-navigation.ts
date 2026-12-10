@@ -69,7 +69,7 @@ export const siteNavigation: SiteNavigationGroup[] = [
         path: 'drawer',
         name: 'Drawer',
         icon: 'lucidePanelTopClose',
-        description: 'Drawer component built with Cupertino Panes library.',
+        description: 'Drawer component built with ui-sdk.',
       },
       {
         path: 'file-upload',
@@ -154,6 +154,12 @@ export const siteNavigation: SiteNavigationGroup[] = [
         name: 'Theme',
         icon: 'lucideSunMoon',
         description: 'Light and dark themes with system preference detection.',
+      },
+      {
+        path: 'media-query',
+        name: 'Media Query',
+        icon: 'lucideMonitorSmartphone',
+        description: 'Track a CSS media query as a signal.',
       },
     ],
   },

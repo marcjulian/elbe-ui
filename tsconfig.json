@@ -24,6 +24,7 @@
       "@elbe/ui/highlight/config": ["./libs/elbe/highlight/src/lib/elb-highlight.token.ts"],
       "@elbe/ui/map": ["./libs/elbe/map/src/index.ts"],
       "@elbe/ui/markdown": ["./libs/elbe/markdown/src/index.ts"],
+      "@elbe/ui/media": ["./libs/elbe/media/src/index.ts"],
       "@elbe/ui/seo": ["./libs/elbe/seo/src/index.ts"],
       "@elbe/ui/seo/config": ["./libs/elbe/seo/src/lib/elb-seo.token.ts"],
       "@elbe/ui/theme": ["./libs/elbe/theme/src/index.ts"],
@@ -61,7 +62,8 @@
       "@spartan-ng/helm/toggle": ["./libs/ui/toggle/src/index.ts"],
       "@spartan-ng/helm/toggle-group": ["./libs/ui/toggle-group/src/index.ts"],
       "@spartan-ng/helm/tooltip": ["./libs/ui/tooltip/src/index.ts"],
-      "@spartan-ng/helm/utils": ["./libs/ui/utils/src/index.ts"]
+      "@spartan-ng/helm/utils": ["./libs/ui/utils/src/index.ts"],
+      "@spartan-ng/helm/dialog": ["./libs/ui/dialog/src/index.ts"]
     }
   },
   "angularCompilerOptions": {
