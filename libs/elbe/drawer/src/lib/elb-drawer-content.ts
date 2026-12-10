@@ -25,15 +25,15 @@ import { ElbDrawerHandle } from './elb-drawer-handle';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (_drawer.modal() === true) {
-      <div elbDrawerBackdrop *uiDrawerBackdrop></div>
+      <div *uiDrawerBackdrop elbDrawerBackdrop [class]="backdropClass()"></div>
     }
 
-    <div *uiDrawerContent="_contentProps()" [class]="_computedContentClass()">
+    <div *uiDrawerContent="_contentProps()" [class]="_computedSheetClass()">
       @if (_drawer.showSwipeHandle()) {
-        <button elbDrawerHandle aria-label="Resize"></button>
+        <button elbDrawerHandle [attr.aria-label]="resizeLabel()"></button>
       }
 
-      <div data-slot="drawer-content">
+      <div data-slot="drawer-content" [class]="_computedContentClass()">
         <ng-content />
       </div>
     </div>
@@ -43,7 +43,16 @@ export class ElbDrawerContent {
   protected readonly _drawer = inject(ElbDrawer);
 
   /** Extra classes for the sheet surface. */
+  public readonly sheetClass = input<ClassValue>('');
+
+  /** Extra classes for the content area inside the sheet. */
   public readonly contentClass = input<ClassValue>('');
+
+  /** Extra classes for the backdrop. */
+  public readonly backdropClass = input<ClassValue>('');
+
+  /** Accessible name for the swipe handle. */
+  public readonly resizeLabel = input<string>('Resize');
 
   /** Where focus goes when the drawer opens. */
   public readonly initialFocus = input<DrawerContentProps['initialFocus']>(undefined);
@@ -56,7 +65,7 @@ export class ElbDrawerContent {
     finalFocus: this.finalFocus(),
   }));
 
-  protected readonly _computedContentClass = computed(() =>
+  protected readonly _computedSheetClass = computed(() =>
     hlm(
       'group/drawer relative flex max-h-[var(--drawer-content-max-height,none)] min-h-0 flex-col text-sm outline-none',
       'bg-popover text-popover-foreground',
@@ -74,7 +83,11 @@ export class ElbDrawerContent {
       'data-[side=left]:after:inset-y-0 data-[side=left]:after:right-full data-[side=left]:after:w-24',
       'data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:rounded-l-xl data-[side=right]:border-l data-[side=right]:sm:max-w-sm',
       'data-[side=right]:after:inset-y-0 data-[side=right]:after:left-full data-[side=right]:after:w-24',
-      this.contentClass(),
+      this.sheetClass(),
     ),
+  );
+
+  protected readonly _computedContentClass = computed(() =>
+    hlm('flex min-h-0 flex-1 flex-col gap-4', this.contentClass()),
   );
 }

@@ -33,7 +33,7 @@ import type { ClassValue } from 'cn';
         [open]="_sidebarService.openMobile()"
         (openChange)="_sidebarService.setOpenMobile($event)"
       >
-        <elb-drawer-content contentClass="bg-sidebar text-sidebar-foreground">
+        <elb-drawer-content sheetClass="bg-sidebar text-sidebar-foreground">
           <div class="flex h-full w-full flex-col">
             <ng-container *ngTemplateOutlet="contentContainer" />
           </div>

@@ -1,9 +1,10 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ElbDrawerImports } from '@elbe/ui/drawer';
+import { injectMediaQuery } from '@elbe/ui/media';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideKayak, lucideMenu } from '@ng-icons/lucide';
+import { lucideKayak, lucideMenu, lucideX } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmSheet, HlmSheetImports } from '@spartan-ng/helm/sheet';
 import { navigationLink, pageNavigation, siteNavigation } from '../layouts/site-navigation';
 
 /**
@@ -12,12 +13,19 @@ import { navigationLink, pageNavigation, siteNavigation } from '../layouts/site-
  */
 @Component({
   selector: 'elb-site-menu',
-  imports: [HlmButtonImports, HlmSheetImports, NgIcon, RouterLink],
-  providers: [provideIcons({ lucideKayak, lucideMenu })],
+  imports: [ElbDrawerImports, HlmButtonImports, NgIcon, RouterLink],
+  providers: [provideIcons({ lucideKayak, lucideMenu, lucideX })],
+  host: { style: 'display: contents' },
   template: `
-    <hlm-sheet side="left">
+    <ng-container
+      elbDrawer
+      [side]="_side()"
+      [showSwipeHandle]="_isMobile()"
+      [open]="_open()"
+      (openChange)="_open.set($event)"
+    >
       <button
-        hlmSheetTrigger
+        elbDrawerTrigger
         hlmBtn
         variant="ghost"
         size="icon"
@@ -27,15 +35,29 @@ import { navigationLink, pageNavigation, siteNavigation } from '../layouts/site-
         <ng-icon name="lucideMenu" class="text-xl" />
       </button>
 
-      <hlm-sheet-content *hlmSheetPortal class="rounded-r-xl" closeLabel="Close site navigation">
-        <div hlmSheetHeader>
-          <h2 hlmSheetTitle class="flex items-center gap-2 text-base font-semibold">
-            <ng-icon name="lucideKayak" class="text-primary text-xl" />
-            <span>elbe/<span class="text-primary">ui</span></span>
-          </h2>
-        </div>
+      <elb-drawer-content sheetClass="bg-background">
+        <elb-drawer-header>
+          <div class="flex items-center justify-between gap-2">
+            <h2 elbDrawerTitle class="flex items-center gap-2 text-base font-semibold">
+              <ng-icon name="lucideKayak" class="text-primary text-xl" />
+              <span>elbe/<span class="text-primary">ui</span></span>
+            </h2>
 
-        <div class="overflow-y-auto px-2">
+            @if (!_isMobile()) {
+              <button
+                elbDrawerClose
+                hlmBtn
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Close site navigation"
+              >
+                <ng-icon name="lucideX" />
+              </button>
+            }
+          </div>
+        </elb-drawer-header>
+
+        <div class="overflow-y-auto px-2 pb-4">
           <nav class="flex flex-col gap-6" aria-label="Site navigation">
             <div>
               <h3 class="text-muted-foreground mb-2 px-2 text-sm font-medium">Pages</h3>
@@ -91,8 +113,8 @@ import { navigationLink, pageNavigation, siteNavigation } from '../layouts/site-
             }
           </nav>
         </div>
-      </hlm-sheet-content>
-    </hlm-sheet>
+      </elb-drawer-content>
+    </ng-container>
   `,
 })
 export class SiteMenu {
@@ -100,9 +122,17 @@ export class SiteMenu {
   protected readonly groups = siteNavigation;
   protected readonly _link = navigationLink;
 
-  private readonly _sheet = viewChild(HlmSheet);
+  private readonly _isDesktop = injectMediaQuery('(min-width: 768px)');
+
+  protected readonly _isMobile = computed(() => !this._isDesktop());
+
+  protected readonly _side = computed<'left' | 'bottom'>(() =>
+    this._isMobile() ? 'bottom' : 'left',
+  );
+
+  protected readonly _open = signal(false);
 
   protected _close(): void {
-    this._sheet()?.close();
+    this._open.set(false);
   }
 }
