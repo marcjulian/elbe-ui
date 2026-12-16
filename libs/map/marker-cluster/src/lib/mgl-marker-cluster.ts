@@ -16,9 +16,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MglMapService } from '@elbe-ui/map';
 import { MglLayer } from '@elbe-ui/map/layer';
 import { MglMarker } from '@elbe-ui/map/marker';
-import type { MarkerOptions, QueryRenderedFeaturesOptions } from 'maplibre-gl';
-import { fromEvent, merge, take, timer } from 'rxjs';
-import { filter, switchMap } from 'rxjs/operators';
+import type { MapSourceDataEvent, MarkerOptions, QueryRenderedFeaturesOptions } from 'maplibre-gl';
+import { fromEvent, merge } from 'rxjs';
+import { filter, switchMap, take } from 'rxjs/operators';
 
 /**
  * Options accepted by {@link MglMarkerCluster} for styling its
@@ -171,19 +171,28 @@ export class MglMarkerCluster {
 
   constructor() {
     afterNextRender(() => {
-      // Settled `render` for fast updates, `idle` as fallback, short poll for
-      // the initial load when the map is already idle.
+      const clusterDataUpdate = () =>
+        fromEvent<MapSourceDataEvent>(this.mapService.mapInstance, 'data').pipe(
+          filter(
+            (e) =>
+              e.sourceId === this.source() &&
+              e.sourceDataType !== 'metadata' &&
+              this.mapService.mapInstance.isSourceLoaded(this.source()),
+          ),
+        );
+      // After a tile load or a camera stop, queryRenderedFeatures only sees
+      // the new tiles once the next frame is drawn: query on that frame.
+      const nextRender = () => fromEvent(this.mapService.mapInstance, 'render').pipe(take(1));
       this.mapService.mapCreated$
         .pipe(
-          switchMap(() => {
-            const map = this.mapService.mapInstance;
-
-            return merge(
-              timer(0, 200).pipe(take(10)),
-              fromEvent(map, 'render').pipe(filter(() => !map.isMoving())),
-              fromEvent(map, 'idle'),
-            );
-          }),
+          switchMap(clusterDataUpdate),
+          switchMap(() =>
+            merge(
+              nextRender(),
+              fromEvent(this.mapService.mapInstance, 'move'),
+              fromEvent(this.mapService.mapInstance, 'moveend').pipe(switchMap(nextRender)),
+            ),
+          ),
         )
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(() => {
