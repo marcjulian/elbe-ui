@@ -2,7 +2,13 @@ import type { BooleanInput } from '@angular/cdk/coercion';
 import { afterNextRender, booleanAttribute, Directive, inject, input, output } from '@angular/core';
 import type { Position } from '@elbe-ui/map';
 import { keepAvailableObjectValues, MglMapService } from '@elbe-ui/map';
-import type { FitBoundsOptions, GeolocateControlOptions } from 'maplibre-gl';
+import type {
+  FitBoundsOptions,
+  GeolocateControlOptions,
+  GeolocateErrorEvent,
+  GeolocateEvent,
+  GeolocatePositionEvent,
+} from 'maplibre-gl';
 import { GeolocateControl } from 'maplibre-gl';
 import { MglControl } from './mgl-control';
 
@@ -32,6 +38,12 @@ export class MglGeolocateControl {
   });
 
   readonly geolocate = output<Position>();
+  readonly geolocateError = output<GeolocateErrorEvent>();
+  readonly outOfMaxBounds = output<GeolocatePositionEvent>();
+  readonly trackUserLocationStart = output<GeolocateEvent>();
+  readonly trackUserLocationEnd = output<GeolocateEvent>();
+  readonly userLocationFocus = output<GeolocateEvent>();
+  readonly userLocationLostFocus = output<GeolocateEvent>();
 
   constructor() {
     afterNextRender(() => {
@@ -49,6 +61,12 @@ export class MglGeolocateControl {
 
         const control = new GeolocateControl(options);
         control.on('geolocate', (data) => this.geolocate.emit(data));
+        control.on('error', (event) => this.geolocateError.emit(event));
+        control.on('outofmaxbounds', (event) => this.outOfMaxBounds.emit(event));
+        control.on('trackuserlocationstart', (event) => this.trackUserLocationStart.emit(event));
+        control.on('trackuserlocationend', (event) => this.trackUserLocationEnd.emit(event));
+        control.on('userlocationfocus', (event) => this.userLocationFocus.emit(event));
+        control.on('userlocationlostfocus', (event) => this.userLocationLostFocus.emit(event));
         this.controlComponent.control = control;
         this.mapService.addControl(control, this.controlComponent.position());
       });

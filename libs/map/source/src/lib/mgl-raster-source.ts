@@ -42,6 +42,9 @@ export class MglRasterSource implements OnChanges {
   /** Dynamic input */
   readonly attribution = input<RasterSourceSpecification['attribution']>();
 
+  /** Dynamic input */
+  readonly volatile = input<RasterSourceSpecification['volatile']>();
+
   constructor() {
     this.sourceDirective.loadSource$
       .pipe(
@@ -63,7 +66,8 @@ export class MglRasterSource implements OnChanges {
       (changes['maxzoom'] && !changes['maxzoom'].isFirstChange()) ||
       (changes['tileSize'] && !changes['tileSize'].isFirstChange()) ||
       (changes['scheme'] && !changes['scheme'].isFirstChange()) ||
-      (changes['attribution'] && !changes['attribution'].isFirstChange())
+      (changes['attribution'] && !changes['attribution'].isFirstChange()) ||
+      (changes['volatile'] && !changes['volatile'].isFirstChange())
     ) {
       this.sourceDirective.refresh();
     }
@@ -80,6 +84,7 @@ export class MglRasterSource implements OnChanges {
       tileSize: this.tileSize(),
       scheme: this.scheme(),
       attribution: this.attribution(),
+      volatile: this.volatile(),
     };
   }
 }

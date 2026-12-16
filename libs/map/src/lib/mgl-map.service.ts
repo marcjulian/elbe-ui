@@ -39,7 +39,6 @@ import {
 } from 'maplibre-gl';
 import { AsyncSubject } from 'rxjs';
 import type {
-  EventData,
   LayerEvents,
   LngLatLikeOrPosition,
   MapEvent,
@@ -892,11 +891,7 @@ export class MglMapService {
       this.zone.run(() => events.webGlContextRestored.emit(evt)),
     );
     this.mapInstance.on('render', (evt) => this.zone.run(() => events.render.emit(evt)));
-    this.mapInstance.on('error', (evt) =>
-      this.zone.run(() => {
-        events.mapError.emit(evt as ErrorEvent & EventData);
-      }),
-    );
+    this.mapInstance.on('error', (evt) => this.zone.run(() => events.mapError.emit(evt)));
     this.mapInstance.on('data', (evt) => this.zone.run(() => events.data.emit(evt)));
     this.mapInstance.on('styledata', (evt) => this.zone.run(() => events.styleData.emit(evt)));
     this.mapInstance.on('sourcedata', (evt) => this.zone.run(() => events.sourceData.emit(evt)));

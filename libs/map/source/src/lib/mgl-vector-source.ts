@@ -27,6 +27,9 @@ export class MglVectorSource implements OnChanges {
   readonly maxzoom = input<VectorSourceSpecification['maxzoom']>();
   readonly attribution = input<VectorSourceSpecification['attribution']>();
   readonly promoteId = input<VectorSourceSpecification['promoteId']>();
+  readonly volatile = input<VectorSourceSpecification['volatile']>();
+  readonly encoding = input<VectorSourceSpecification['encoding']>();
+  readonly sparse = input<VectorSourceSpecification['sparse']>();
 
   constructor() {
     this.sourceDirective.loadSource$
@@ -48,7 +51,10 @@ export class MglVectorSource implements OnChanges {
       (changes['minzoom'] && !changes['minzoom'].isFirstChange()) ||
       (changes['maxzoom'] && !changes['maxzoom'].isFirstChange()) ||
       (changes['attribution'] && !changes['attribution'].isFirstChange()) ||
-      (changes['promoteId'] && !changes['promoteId'].isFirstChange())
+      (changes['promoteId'] && !changes['promoteId'].isFirstChange()) ||
+      (changes['volatile'] && !changes['volatile'].isFirstChange()) ||
+      (changes['encoding'] && !changes['encoding'].isFirstChange()) ||
+      (changes['sparse'] && !changes['sparse'].isFirstChange())
     ) {
       this.sourceDirective.refresh();
     } else if (
@@ -82,6 +88,9 @@ export class MglVectorSource implements OnChanges {
       maxzoom: this.maxzoom(),
       attribution: this.attribution(),
       promoteId: this.promoteId(),
+      volatile: this.volatile(),
+      encoding: this.encoding(),
+      sparse: this.sparse(),
     };
   }
 }

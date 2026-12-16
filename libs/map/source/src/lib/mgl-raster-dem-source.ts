@@ -42,6 +42,21 @@ export class MglRasterDemSource implements OnChanges {
   /** Dynamic input */
   readonly encoding = input<RasterDEMSourceSpecification['encoding']>();
 
+  /** Dynamic input */
+  readonly redFactor = input<RasterDEMSourceSpecification['redFactor']>();
+
+  /** Dynamic input */
+  readonly greenFactor = input<RasterDEMSourceSpecification['greenFactor']>();
+
+  /** Dynamic input */
+  readonly blueFactor = input<RasterDEMSourceSpecification['blueFactor']>();
+
+  /** Dynamic input */
+  readonly baseShift = input<RasterDEMSourceSpecification['baseShift']>();
+
+  /** Dynamic input */
+  readonly volatile = input<RasterDEMSourceSpecification['volatile']>();
+
   constructor() {
     this.sourceDirective.loadSource$
       .pipe(
@@ -63,7 +78,12 @@ export class MglRasterDemSource implements OnChanges {
       (changes['maxzoom'] && !changes['maxzoom'].isFirstChange()) ||
       (changes['tileSize'] && !changes['tileSize'].isFirstChange()) ||
       (changes['attribution'] && !changes['attribution'].isFirstChange()) ||
-      (changes['encoding'] && !changes['encoding'].isFirstChange())
+      (changes['encoding'] && !changes['encoding'].isFirstChange()) ||
+      (changes['redFactor'] && !changes['redFactor'].isFirstChange()) ||
+      (changes['greenFactor'] && !changes['greenFactor'].isFirstChange()) ||
+      (changes['blueFactor'] && !changes['blueFactor'].isFirstChange()) ||
+      (changes['baseShift'] && !changes['baseShift'].isFirstChange()) ||
+      (changes['volatile'] && !changes['volatile'].isFirstChange())
     ) {
       this.sourceDirective.refresh();
     }
@@ -80,6 +100,11 @@ export class MglRasterDemSource implements OnChanges {
       tileSize: this.tileSize(),
       attribution: this.attribution(),
       encoding: this.encoding(),
+      redFactor: this.redFactor(),
+      greenFactor: this.greenFactor(),
+      blueFactor: this.blueFactor(),
+      baseShift: this.baseShift(),
+      volatile: this.volatile(),
     };
   }
 }
