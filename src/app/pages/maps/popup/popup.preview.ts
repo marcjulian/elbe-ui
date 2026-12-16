@@ -11,8 +11,9 @@ import { injectMapStyle } from '../../../map-style';
     provideMglPopupConfig({
       closeButton: false,
       offset: 16,
+      maxWidth: 'none',
       className:
-        'popup-tip:invisible max-w-none! popup-content:bg-popover popup-content:rounded-xl popup-content:overflow-hidden popup-content:p-0 popup-content:shadow popup-content:ring-1 popup-content:ring-gray-950/5',
+        'popup-tip:invisible popup-content:bg-popover popup-content:rounded-xl popup-content:overflow-hidden popup-content:p-0 popup-content:shadow popup-content:ring-1 popup-content:ring-gray-950/5',
     }),
   ],
   host: {

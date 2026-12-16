@@ -13,7 +13,17 @@
 @import '@spartan-ng/brain/hlm-tailwind-preset.css';
 
 @import 'photoswipe/photoswipe.css' layer(components);
-@import 'maplibre-gl/dist/maplibre-gl.css' layer(components);
+/* MapLibre: features and concerns used by the elbe/ui docs app */
+@import '../libs/map/styles/maplibre/maplibre-core.css' layer(components);
+@import '../libs/map/styles/maplibre/maplibre-controls-layout.css' layer(components);
+@import '../libs/map/styles/maplibre/maplibre-controls-theme.css' layer(components);
+@import '../libs/map/styles/maplibre/maplibre-icons-navigation.css' layer(components);
+@import '../libs/map/styles/maplibre/maplibre-attribution-layout.css' layer(components);
+@import '../libs/map/styles/maplibre/maplibre-attribution-theme.css' layer(components);
+@import '../libs/map/styles/maplibre/maplibre-icons-attribution.css' layer(components);
+@import '../libs/map/styles/maplibre/maplibre-popups-layout.css' layer(components);
+@import '../libs/map/styles/maplibre/maplibre-markers-layout.css' layer(components);
+@import '../libs/map/styles/maplibre/maplibre-geolocation.css' layer(components);
 
 @theme inline {
   --color-chart-1: var(--chart-1);

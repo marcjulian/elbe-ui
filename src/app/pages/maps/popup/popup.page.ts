@@ -81,6 +81,11 @@ import { PopupPreview } from './popup.preview';
         the utilities reach MapLibre's elements:
       </p>
       <elb-code-block [code]="customVariantsSnippet" lang="css" />
+      <p>
+        To avoid overriding MapLibre's defaults altogether, import only the
+        <code>layout.css</code> files for the features you use and style them in your own theme:
+      </p>
+      <elb-code-block [code]="splitStylesSnippet" lang="css" />
     </div>
 
     <elb-h2 id="configuration"> Configuration </elb-h2>
@@ -116,8 +121,9 @@ export class PopupPage {
   // …
   providers: [
     provideMglPopupConfig({
+      maxWidth: 'none',
       className:
-        'popup-tip:invisible max-w-none! popup-content:bg-popover popup-content:rounded-xl popup-content:overflow-hidden popup-content:p-0 popup-content:shadow popup-content:ring-1 popup-content:ring-gray-950/5',
+        'popup-tip:invisible popup-content:bg-popover popup-content:rounded-xl popup-content:overflow-hidden popup-content:p-0 popup-content:shadow popup-content:ring-1 popup-content:ring-gray-950/5',
     }),
   ],
 })`;
@@ -125,6 +131,12 @@ export class PopupPage {
   customVariantsSnippet = `/* styles.css */
 @custom-variant popup-content (& .maplibregl-popup-content);
 @custom-variant popup-tip (& .maplibregl-popup-tip);`;
+
+  splitStylesSnippet = `/* styles.css */
+@import '@elbe-ui/map/styles/maplibre/maplibre-core-layout.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre/maplibre-markers-layout.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre/maplibre-popups-layout.css' layer(components);
+@import './map-theme.css' layer(components);`;
 
   configSnippet = `// app.config.ts or a component's providers
 providers: [

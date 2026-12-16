@@ -41,6 +41,56 @@ URL):
 ]
 ```
 
+## Styles
+
+MapLibre's stylesheet is generated into feature and purpose specific files from
+`maplibre-gl/dist/maplibre-gl.css`. Features are `core`, `controls`, `attribution`,
+`popups`, `markers` and `geolocation`. Each feature is split into `-layout.css`
+(positioning, sizing, interaction, motion) and `-theme.css` (colors, backgrounds, borders,
+spacing, typography, shadows). Embedded SVG icons live in `maplibre-icons-<type>.css`
+files (`navigation`, `fullscreen`, `globe`, `terrain`, `geolocate`, `attribution`, `logo`)
+so unused control or logo artwork can be left out.
+
+| File                                                          | Contents                                                    |
+| ------------------------------------------------------------- | ----------------------------------------------------------- |
+| `styles/index.css`                                            | all files, equivalent to `maplibre-gl/dist/maplibre-gl.css` |
+| `styles/layout.css` / `styles/theme.css` / `styles/icons.css` | all features by concern                                     |
+| `styles/maplibre/<feature>.css`                               | one feature: layout, theme and its icons                    |
+| `styles/maplibre/<feature>-layout.css`                        | one feature, layout only                                    |
+| `styles/maplibre/<feature>-theme.css`                         | one feature, theme only                                     |
+| `styles/maplibre/<feature>-icons.css`                         | all icon groups for a feature                               |
+| `styles/maplibre/maplibre-icons-<type>.css`                   | one icon group                                              |
+
+Regenerate with `pnpm maplibre:css`. Import everything with:
+
+```css
+@import '@elbe-ui/map/styles/index.css' layer(components);
+```
+
+Or import only the features you use:
+
+```css
+@import '@elbe-ui/map/styles/maplibre/maplibre-core.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre/maplibre-markers.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre/maplibre-popups.css' layer(components);
+```
+
+Each combined feature file imports its layout before its theme. To keep MapLibre's layout
+and provide your own theme, import the `-layout.css` files and your theme. Only import icon
+files for controls you actually render:
+
+```css
+@import '@elbe-ui/map/styles/maplibre/maplibre-core-layout.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre/maplibre-controls-layout.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre/maplibre-controls-theme.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre/maplibre-icons-navigation.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre/maplibre-popups-layout.css' layer(components);
+@import './map-theme.css' layer(components);
+```
+
+If importing layout and theme separately, import layout first so the cascade matches
+MapLibre's stylesheet.
+
 ## Usage
 
 ```ts
