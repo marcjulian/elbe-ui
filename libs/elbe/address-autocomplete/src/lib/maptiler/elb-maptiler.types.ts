@@ -20,7 +20,12 @@ export type GeocodingPlaceType =
   | 'poi';
 
 export type FeatureKind =
-  'road' | 'road_relation' | 'admin_area' | 'place' | 'street' | 'virtual_street';
+  | 'road'
+  | 'road_relation'
+  | 'admin_area'
+  | 'place'
+  | 'street'
+  | 'virtual_street';
 
 type FeatureBase = {
   /**

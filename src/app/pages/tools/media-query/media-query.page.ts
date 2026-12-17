@@ -42,8 +42,7 @@ const code = (body: string, language = 'ts') => ['```' + language, body.trim(), 
       <p>
         Current viewport:
         <strong>{{ isDesktop() ? 'desktop' : 'mobile' }}</strong>
-        (<code>{{ isDesktop() ? '≥ 768px' : '< 768px' }}</code
-        >)
+        (<code>{{ isDesktop() ? '≥ 768px' : '< 768px' }}</code>)
       </p>
     </div>
 

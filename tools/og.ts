@@ -1,7 +1,7 @@
 import type { Route, Routes } from '@angular/router';
+import { render, type RenderInput } from 'takumi-js';
 import { readFileSync } from 'fs';
 import { readdir, unlink, writeFile } from 'fs/promises';
-import { render, type RenderInput } from 'takumi-js';
 import { allRoutes } from './routes';
 
 const sharedOptions = {

@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "singleQuote": true,
+  "sortPackageJson": true,
+  "sortImports": {
+    "groups": [
+      "external",
+      "builtin",
+      "internal",
+      "subpath",
+      "parent",
+      "sibling",
+      "index",
+      "style",
+      "unknown"
+    ],
+    "newlinesBetween": false,
+    "partitionByNewline": true
+  },
+  "sortTailwindcss": {
+    "functions": ["hlm", "cva", "classes"]
+  },
+  "associations": [
+    {
+      "files": ["*.html"],
+      "language": "angular-html"
+    }
+  ],
+  "ignorePatterns": ["pnpm-lock.yaml", ".agents/"]
+}

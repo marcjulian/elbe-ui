@@ -1,6 +1,6 @@
+import postcss, { type ChildNode, type Declaration, type Root } from 'postcss';
 import { mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
-import postcss, { type ChildNode, type Declaration, type Root } from 'postcss';
 
 /**
  * Splits `maplibre-gl/dist/maplibre-gl.css` into three files:

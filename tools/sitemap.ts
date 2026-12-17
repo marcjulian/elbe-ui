@@ -1,7 +1,7 @@
 import { Route } from '@angular/router';
+import { SitemapStream, streamToPromise } from 'sitemap';
 import { writeFileSync } from 'fs';
 import { resolve } from 'path';
-import { SitemapStream, streamToPromise } from 'sitemap';
 import { Readable } from 'stream';
 import { environment } from '../src/environments/environment';
 import { allRoutes } from './routes';

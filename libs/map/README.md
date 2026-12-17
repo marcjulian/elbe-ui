@@ -76,12 +76,12 @@ Or import only the layout and provide your own theme:
 
 ```ts
 import { MglMap } from '@elbe-ui/map';
-import { MglMarker, provideMglMarkerConfig } from '@elbe-ui/map/marker';
-import { MglMarkerCluster } from '@elbe-ui/map/marker-cluster';
-import { MglPopup } from '@elbe-ui/map/popup';
 import { MglControl } from '@elbe-ui/map/control';
 import { MglImage } from '@elbe-ui/map/image';
 import { MglLayer } from '@elbe-ui/map/layer';
+import { MglMarker, provideMglMarkerConfig } from '@elbe-ui/map/marker';
+import { MglMarkerCluster } from '@elbe-ui/map/marker-cluster';
+import { MglPopup } from '@elbe-ui/map/popup';
 import { MglGeoJSONSource } from '@elbe-ui/map/source';
 ```
 
