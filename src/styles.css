@@ -13,7 +13,10 @@
 @import '@spartan-ng/brain/hlm-tailwind-preset.css';
 
 @import 'photoswipe/photoswipe.css' layer(components);
-@import 'maplibre-gl/dist/maplibre-gl.css' layer(components);
+/* MapLibre: layout, theme and icons for native controls used by the elbe/ui docs app */
+@import '../libs/map/styles/maplibre-layout.css' layer(components);
+@import '../libs/map/styles/maplibre-theme.css' layer(components);
+@import '../libs/map/styles/maplibre-icons.css' layer(components);
 
 @theme inline {
   --color-chart-1: var(--chart-1);

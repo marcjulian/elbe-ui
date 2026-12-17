@@ -41,6 +41,37 @@ URL):
 ]
 ```
 
+## Styles
+
+MapLibre's stylesheet is generated into three purpose-specific files from
+`maplibre-gl/dist/maplibre-gl.css`:
+
+| File                         | Contents                                                        |
+| ---------------------------- | --------------------------------------------------------------- |
+| `styles/maplibre-layout.css` | positioning, sizing, interaction and motion                     |
+| `styles/maplibre-theme.css`  | colors, backgrounds, borders, spacing, typography and shadows   |
+| `styles/maplibre-icons.css`  | embedded SVG icons for the native controls used by the docs app |
+
+The generated icon file only includes the navigation and attribution icons used by
+elbe/ui; unused native control icons and the optional MapLibre logo are omitted to keep
+the stylesheet small. Use `maplibre-gl/dist/maplibre-gl.css` if you need the complete
+stylesheet.
+
+Regenerate with `pnpm maplibre:css`. Import the split styles with:
+
+```css
+@import '@elbe-ui/map/styles/maplibre-layout.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre-theme.css' layer(components);
+@import '@elbe-ui/map/styles/maplibre-icons.css' layer(components);
+```
+
+Or import only the layout and provide your own theme:
+
+```css
+@import '@elbe-ui/map/styles/maplibre-layout.css' layer(components);
+@import './map-theme.css' layer(components);
+```
+
 ## Usage
 
 ```ts
