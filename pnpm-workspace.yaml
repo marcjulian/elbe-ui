@@ -9,7 +9,6 @@ allowBuilds:
   lmdb: false
   msgpackr-extract: false
   nx: false
-  workerd: true
 permissions:
   '@tanstack/charts':
     skills: false
