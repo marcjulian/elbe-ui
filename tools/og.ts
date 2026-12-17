@@ -12,7 +12,10 @@ const sharedOptions = {
     {
       name: 'Inter',
       data: readFileSync(
-        new URL('../node_modules/inter-ui/variable/InterVariable.woff2', import.meta.url),
+        new URL(
+          '../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+          import.meta.url,
+        ),
       ),
     },
   ],
