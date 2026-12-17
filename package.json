@@ -11,7 +11,7 @@
     "fmt": "prettier --write .",
     "sitemap": "tsx tools/sitemap.ts",
     "markdown:highlight": "tsx tools/markdown-highlight.ts",
-    "maplibre:css": "tsx tools/maplibre-css.ts",
+    "maplibre:css": "tsx tools/maplibre-css.ts && prettier --write \"libs/map/styles/maplibre-*.css\"",
     "og": "tsx tools/og.ts"
   },
   "packageManager": "pnpm@12.28.0",
