@@ -27,6 +27,7 @@
       "@elbe/ui/media": ["./libs/elbe/media/src/index.ts"],
       "@elbe/ui/seo": ["./libs/elbe/seo/src/index.ts"],
       "@elbe/ui/seo/config": ["./libs/elbe/seo/src/lib/elb-seo.token.ts"],
+      "@elbe/ui/storage": ["./libs/elbe/storage/src/index.ts"],
       "@elbe/ui/theme": ["./libs/elbe/theme/src/index.ts"],
       "@elbe-ui/map": ["./libs/map/src/public-api.ts"],
       "@elbe-ui/map/control": ["./libs/map/control/src/public-api.ts"],

@@ -38,6 +38,18 @@ export const toolsRoutes: Routes = [
         },
       },
       {
+        path: 'storage',
+        loadComponent: () => import('./storage/storage.page').then((m) => m.StoragePage),
+        title: 'Storage',
+        data: {
+          ...meta({
+            description:
+              'Reactive adapters and signals for localStorage, sessionStorage, and cookies. SSR-safe and synced across tabs.',
+            ogImage: '/assets/og/storage.webp',
+          }),
+        },
+      },
+      {
         path: 'media-query',
         loadComponent: () => import('./media-query/media-query.page').then((m) => m.MediaQueryPage),
         title: 'Media Query',

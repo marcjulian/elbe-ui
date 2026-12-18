@@ -156,6 +156,13 @@ export const siteNavigation: SiteNavigationGroup[] = [
         description: 'Light and dark themes with system preference detection.',
       },
       {
+        path: 'storage',
+        name: 'Storage',
+        icon: 'lucideDatabase',
+        description: 'Reactive adapters and signals for localStorage, sessionStorage, and cookies.',
+        new: true,
+      },
+      {
         path: 'media-query',
         name: 'Media Query',
         icon: 'lucideMonitorSmartphone',
