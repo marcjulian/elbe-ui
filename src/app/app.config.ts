@@ -4,6 +4,8 @@ import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from 
 
 import { provideMaptilerConfig } from '@elbe/ui/address-autocomplete/config';
 import { provideSeo } from '@elbe/ui/seo';
+import { createLocalStorage } from '@elbe/ui/storage';
+import { provideTheme } from '@elbe/ui/theme';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
 import { provideMapStyleConfig } from './map-style';
@@ -20,6 +22,7 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     provideClientHydration(),
+    provideTheme({ storage: createLocalStorage('theme') }),
     provideSeo({
       title: 'elbe/ui - Angular UI components built with Tailwind CSS and spartan/ui',
       siteName: 'elbe/ui',

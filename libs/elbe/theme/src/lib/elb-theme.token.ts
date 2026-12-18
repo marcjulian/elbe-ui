@@ -1,5 +1,12 @@
 import { inject, InjectionToken, type Provider } from '@angular/core';
 
+export interface ThemeStorage {
+  get(): string | null;
+  set(value: string): unknown;
+  remove(): unknown;
+  subscribe(listener: (value: string | null) => void): () => void;
+}
+
 export interface ThemeConfig {
   /** Class added to `<html>` when the dark theme is active. Defaults to `'dark'`. */
   darkClass: string;
@@ -7,12 +14,19 @@ export interface ThemeConfig {
   lightColor: string;
   /** `content` of the `theme-color` meta tag in the dark theme. Defaults to `'#0a0a0a'`. */
   darkColor: string;
+  /**
+   * Optional storage adapter used to persist explicit theme choices and sync
+   * across tabs and same-origin iframes (e.g. `createLocalStorage('theme')`).
+   * Defaults to `null` (in-memory only).
+   */
+  storage: ThemeStorage | null;
 }
 
 const defaultConfig: ThemeConfig = {
   darkClass: 'dark',
   lightColor: '#ffffff',
   darkColor: '#0a0a0a',
+  storage: null,
 };
 
 const ThemeConfigToken = new InjectionToken<ThemeConfig>('ThemeConfig');
