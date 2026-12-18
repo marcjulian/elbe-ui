@@ -4,7 +4,7 @@ import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from 
 
 import { provideMaptilerConfig } from '@elbe/ui/address-autocomplete/config';
 import { provideSeo } from '@elbe/ui/seo';
-import { createLocalStorage } from '@elbe/ui/storage';
+import { createLocalStorage } from '@elbe/ui/storage/local';
 import { provideTheme } from '@elbe/ui/theme';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';

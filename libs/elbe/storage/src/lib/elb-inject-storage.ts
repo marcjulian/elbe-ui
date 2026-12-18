@@ -1,13 +1,8 @@
 import { afterNextRender, DestroyRef, inject, REQUEST, signal, type Signal } from '@angular/core';
-import {
-  createCookieStorage,
-  createLocalStorage,
-  createSessionStorage,
-  type CookieStorageOptions,
-  type StorageAdapter,
-  type StorageKind,
-  type StorageOptions,
-} from './elb-storage';
+import { createCookieStorage, type CookieStorageOptions } from './elb-cookie-storage';
+import { createLocalStorage } from './elb-local-storage';
+import { createSessionStorage } from './elb-session-storage';
+import type { StorageAdapter, StorageKind, StorageOptions } from './elb-storage';
 
 export interface StorageSignal<T = string> extends Signal<T | null> {
   readonly key: string;
