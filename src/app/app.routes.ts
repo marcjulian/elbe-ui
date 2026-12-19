@@ -42,6 +42,14 @@ export const routes: Routes = [
           ),
         title: 'Sidebar Nested Preview',
       },
+      {
+        path: 'map-marker-drawer',
+        loadComponent: () =>
+          import('./pages/preview/map-marker-drawer-preview.page').then(
+            (m) => m.MapMarkerDrawerPreviewPage,
+          ),
+        title: 'Map Marker Drawer Preview',
+      },
     ],
     data: { ...meta({ robots: 'noindex, follow' }) },
   },
