@@ -1,7 +1,5 @@
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
-  - '@ui-sdk/angular@0.1.0-beta.25'
-  - '@ui-sdk/core@0.1.0-beta.25'
 
 allowBuilds:
   '@parcel/watcher': false
@@ -15,4 +13,6 @@ permissions:
   '@tanstack/highlight':
     skills: false
   '@tanstack/markdown':
+    skills: false
+  '@ui-sdk/core':
     skills: false
