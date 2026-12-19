@@ -243,7 +243,6 @@ import { MAP_SPOTS, type MapSpot } from './map-marker-drawer-spots';
         side="bottom"
         [snapPoints]="mobileSnapPoints"
         [(snapPoint)]="mobileSnapPoint"
-        [defaultSnapPoint]="0.5"
         [modalAbove]="0.5"
         showSwipeHandle
         expandOnScroll
