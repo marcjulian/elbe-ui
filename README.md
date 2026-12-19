@@ -28,6 +28,7 @@ Ready-to-use building blocks composed from elbe/ui and spartan/ui components:
 
 - [Sidebar Nested](https://elbe-ui.dev/blocks#sidebar-nested) - nested sidebar with a non-collapsible icon rail
 - [Sidebar Drawer](https://elbe-ui.dev/blocks#sidebar-drawer) - sidebar that becomes a drawer on mobile
+- [Map Marker Drawer](https://elbe-ui.dev/blocks#map-marker-drawer) - map markers that open a side sheet on desktop and a three-stop drawer on mobile
 - [Gallery + Carousel](https://elbe-ui.dev/components/gallery#gallery-carousel-preview)
 - [Map Control](https://elbe-ui.dev/components/map-controls#map-control)
 

@@ -77,5 +77,12 @@ export class BlocksPage {
         'The sidebar layout with a drawer instead of a sheet on mobile, matching the navigation across screen sizes.',
       source: `${config.github}/tree/main/src/app/pages/preview/sidebar-drawer-preview.page.ts`,
     },
+    {
+      name: 'map-marker-drawer',
+      title: 'Map Marker Drawer',
+      description:
+        'A map where clicking a marker highlights the pin and opens a non-modal side sheet on desktop or a three-stop bottom drawer (20%, 50%, 80%) on mobile instead of a MapLibre popup.',
+      source: `${config.github}/tree/main/src/app/pages/preview/map-marker-drawer-preview.page.ts`,
+    },
   ];
 }
