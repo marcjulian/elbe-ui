@@ -1,3 +1,4 @@
 {
-  "tailwindCSS.classFunctions": ["hlm", "cva", "classes"]
+  "tailwindCSS.classFunctions": ["hlm", "cva", "classes"],
+  "editor.defaultFormatter": "oxc.oxc-vscode"
 }
