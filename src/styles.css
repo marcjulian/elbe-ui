@@ -133,6 +133,10 @@
       display: none;
     }
   }
+
+  .maplibregl-canvas-container {
+    isolation: isolate;
+  }
 }
 
 @utility no-scrollbar {
