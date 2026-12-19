@@ -67,7 +67,8 @@
       "@spartan-ng/helm/toggle-group": ["./libs/ui/toggle-group/src/index.ts"],
       "@spartan-ng/helm/tooltip": ["./libs/ui/tooltip/src/index.ts"],
       "@spartan-ng/helm/utils": ["./libs/ui/utils/src/index.ts"],
-      "@spartan-ng/helm/dialog": ["./libs/ui/dialog/src/index.ts"]
+      "@spartan-ng/helm/dialog": ["./libs/ui/dialog/src/index.ts"],
+      "@spartan-ng/helm/tabs": ["./libs/ui/tabs/src/index.ts"]
     }
   },
   "angularCompilerOptions": {
